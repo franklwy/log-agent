@@ -1,0 +1,17 @@
+[
+  {
+    "insight": "昇腾 NPU 训练挂死时，优先查 /var/log/npu/slog/ 下的 device 日志而非框架日志，硬件错误往往比框架报错早 2-3 秒",
+    "context": "排查 MindSpore 训练中断",
+    "created_at": "2025-06-15T11:00:00"
+  },
+  {
+    "insight": "HCCL 超时不一定是网络问题，先检查是否有某个 rank 的计算卡死导致集合通信等待",
+    "context": "排查 AllReduce timeout",
+    "created_at": "2025-06-20T15:00:00"
+  },
+  {
+    "insight": "host OOM 和 device OOM 的日志位置不同：host 看 dmesg/syslog，device 看 ascend 的 plog",
+    "context": "排查训练 OOM",
+    "created_at": "2025-07-01T04:00:00"
+  }
+]

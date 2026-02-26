@@ -1,0 +1,48 @@
+[
+  {
+    "pattern": "HCCL: AllReduce timeout after 120s on rank 5",
+    "root_cause": "rank 5 所在节点的 RoCE 网卡固件版本 v2.1.0 与集群其他节点 v2.3.1 不一致，导致 RDMA 通信超时",
+    "fix": "统一升级网卡固件到 v2.3.1，重启 HCCL 通信进程",
+    "tags": [
+      "HCCL",
+      "网络",
+      "固件"
+    ],
+    "created_at": "2025-06-15T10:30:00"
+  },
+  {
+    "pattern": "OOM killed process mindspore_train, RSS=128GB",
+    "root_cause": "数据预处理 num_workers=32 导致 host 内存超限，非 HBM 溢出",
+    "fix": "将 num_workers 降到 8，或启用 shared_memory 模式",
+    "tags": [
+      "OOM",
+      "内存",
+      "MindSpore"
+    ],
+    "created_at": "2025-07-01T03:15:00"
+  },
+  {
+    "pattern": "NPU device 3 报 EE8888 aicore error，训练任务中断",
+    "root_cause": "device 3 的 aicore 硬件故障，dmesg 中有 MCE 记录",
+    "fix": "隔离 device 3，将任务调度到其他健康卡上，报修硬件",
+    "tags": [
+      "NPU",
+      "硬件故障",
+      "aicore"
+    ],
+    "created_at": "2025-07-10T14:22:00"
+  },
+  {
+    "pattern": "Device HBM alloc failed + Host OOM kill，训练 step 1823 中断",
+    "root_cause": "batch_size=128 导致 HBM 逼近上限，同时 num_workers=32 耗尽 host 内存，双重 OOM 叠加",
+    "fix": "batch_size 降到 64，num_workers 降到 8，启用 recompute=True",
+    "tags": [
+      "OOM",
+      "HBM",
+      "NPU",
+      "MindSpore",
+      "num_workers"
+    ],
+    "created_at": "2026-02-26T15:40:05.752891"
+  }
+]
