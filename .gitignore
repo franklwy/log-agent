@@ -24,3 +24,6 @@ Thumbs.db
 
 # Logs / local data (optional: remove if you want to track demo_logs)
 *.log
+
+# ChromaDB vector store (local)
+.chroma_store/
